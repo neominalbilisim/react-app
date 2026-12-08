@@ -64,17 +64,17 @@ function MemoisationPage() {
 		else return _data.find((x) => x.id == 2);
 	}, []); // component domda kaldığı sürece tek bir kopya yap.
 
-	console.log('filteredData', filteredData);
-
 	return (
 		<>
-			<button onClick={() => setCount(count + 1)}>(+)</button>
+			<button onClick={() => setCount(count + 1)}>
+				(+) Child Componenti Re-render Zorla
+			</button>
 			<hr />
 
 			{filteredData && (
 				<MemoisatedChild
 					value={'value1'}
-					data={{ ...filteredData }}
+					data={filteredData}
 					onItemSelect={onChildItemSelect}
 				/>
 			)}
