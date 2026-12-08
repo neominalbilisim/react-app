@@ -8,6 +8,7 @@ import TodoDetail from '../pages/todos/TodoDetail';
 import PostList from '../pages/posts/PostList';
 import PostDetail from '../pages/posts/PostDetail';
 import PostComments from '../pages/posts/PostComments';
+import MemoisationPage from '../memoisation/MemoisationPage';
 
 // layout component altında diğer linkleri children olarak bağladığımız için artık diğer componentlerin ana tasarımı Layout component oldu.
 
@@ -40,6 +41,10 @@ export const router = createBrowserRouter([
 			{
 				path: '/material-demo',
 				element: <MaterialDemo />,
+			},
+			{
+				path: '/memoisation',
+				element: <MemoisationPage />,
 			},
 		],
 	},

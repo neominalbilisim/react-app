@@ -12,7 +12,8 @@ function Layout() {
 				</a>{' '}
 				<Link to="/">Home</Link> <Link to="/users">Users</Link>{' '}
 				<Link to="/todos">Todos</Link> <Link to="/posts">Posts</Link>{' '}
-				<Link to="/material-demo">Material Demo</Link>
+				<Link to="/material-demo">Material Demo</Link>{' '}
+				<Link to="/memoisation">Memosiation Demo</Link>
 			</nav>
 			<main>
 				<Outlet />

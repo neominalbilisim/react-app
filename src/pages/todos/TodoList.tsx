@@ -1,7 +1,7 @@
-import React from 'react';
 import type { Todo } from '../../models/Todo';
 import { getTodos } from '../../client/todo.client';
 import List from '../../components/ui/List';
+import React from 'react';
 
 function TodoList() {
 	// veri çekme işlemlerinde 3 farklı durum var
@@ -57,7 +57,19 @@ function TodoList() {
 	}, [data, loading, error]); // data, loading ve error değiştiğinde useEffect çalışır.
 
 	if (loading) {
-		return <div>Loading...</div>;
+		return (
+			<div>
+				Loading...{' '}
+				<button
+					onClick={() => {
+						setLoading(!loading);
+						console.log('errorState', error);
+					}}
+				>
+					Loading Toogle
+				</button>
+			</div>
+		);
 	}
 
 	if (error) {
@@ -75,7 +87,14 @@ function TodoList() {
 					`${todo.title} - ${todo.completed ? 'Completed' : 'Not Completed'}`
 				}
 			/>
-
+			<button
+				onClick={() => {
+					setLoading(!loading);
+					console.log('errorState', error);
+				}}
+			>
+				Loading Toogle
+			</button>
 			<button
 				onClick={() => {
 					setError('Kastlı Hata');
