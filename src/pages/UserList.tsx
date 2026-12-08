@@ -1,6 +1,6 @@
 import React from 'react';
 import type { User } from '../models/User';
-import List from './ui/List';
+import List from '../components/ui/List';
 function UserList() {
 	console.log('UserList rendered with items:');
 

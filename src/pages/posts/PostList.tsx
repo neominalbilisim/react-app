@@ -1,7 +1,6 @@
-import useFetch from '../hooks/useFetch';
-import type { Post } from '../models/Post';
-
-import List from './ui/List';
+import List from '../../components/ui/List';
+import useFetch from '../../hooks/useFetch';
+import type { Post } from '../../models/Post';
 
 function PostList() {
 	// const [endpoint, setEndpoint] = useState('/posts');
@@ -21,7 +20,11 @@ function PostList() {
 		<div>
 			<h1>Post List</h1>
 			{/* <input onChange={onInputChange} placeholder="Type Endpoints..." /> */}
-			<List items={data as Post[]} itemRenderer={(item) => `${item?.title}`} />
+			<List
+				path="/posts"
+				items={data as Post[]}
+				itemRenderer={(item) => `${item?.title}`}
+			/>
 		</div>
 	);
 }

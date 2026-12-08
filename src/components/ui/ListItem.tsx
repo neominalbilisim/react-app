@@ -1,5 +1,12 @@
-function ListItem(props: { itemText: string }) {
+import { Link } from 'react-router';
+
+// path -> users
+// id: 1
+// users/1
+function ListItem(props: { itemText: string; id?: string; path?: string }) {
 	// console.log('List Item rendered with text:', props.itemText);
+
+	console.log('ListItem rendering', props);
 
 	return (
 		<div
@@ -11,7 +18,16 @@ function ListItem(props: { itemText: string }) {
 				color: 'AccentColor',
 			}}
 		>
-			{props.itemText}
+			{props.path && props.id ? (
+				<Link
+					to={`${props.path}/${props.id}`}
+					style={{ textDecoration: 'none', color: 'inherit' }}
+				>
+					{props.itemText}
+				</Link>
+			) : (
+				<span>{props.itemText}</span>
+			)}
 		</div>
 	);
 }

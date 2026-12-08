@@ -1,7 +1,7 @@
 import React from 'react';
-import type { Todo } from '../models/Todo';
-import List from './ui/List';
-import { getTodos } from '../client/todo.client';
+import type { Todo } from '../../models/Todo';
+import { getTodos } from '../../client/todo.client';
+import List from '../../components/ui/List';
 
 function TodoList() {
 	// veri çekme işlemlerinde 3 farklı durum var
@@ -69,6 +69,7 @@ function TodoList() {
 		<div>
 			<h1>Todo List</h1>
 			<List
+				path="/todos"
 				items={data}
 				itemRenderer={(todo) =>
 					`${todo.title} - ${todo.completed ? 'Completed' : 'Not Completed'}`

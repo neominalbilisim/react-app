@@ -8,11 +8,11 @@ const baseUrl: string = 'https://jsonplaceholder.typicode.com';
 // Asenkron veri çekme işlemlerini generic olarak yönettiğimiz özel fonkisyon.
 
 function useFetch<T>(endpoint: string): {
-	data: T[] | null;
+	data: T[] | T;
 	loading: boolean;
 	error: string | null;
 } {
-	const [data, setData] = React.useState<T[]>([]);
+	const [data, setData] = React.useState<T[] | T>([]);
 	const [loading, setLoading] = React.useState<boolean>(true);
 	const [error, setError] = React.useState<string | null>(null);
 

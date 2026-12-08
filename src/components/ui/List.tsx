@@ -1,13 +1,18 @@
 import ListItem from './ListItem';
 
-function List<T>(props: { items: T[]; itemRenderer?: (item: T) => string }) {
+function List<T extends { id: number | string }>(props: {
+	items: T[];
+	path?: string;
+	itemRenderer?: (item: T) => string;
+}) {
 	// console.log('List component rendered with items:', props.items);
 
 	return (
 		<div>
-			<h1>List</h1>
 			{props.items.map((item, index) => (
 				<ListItem
+					path={props.path}
+					id={String(item.id)} // ListItem expects a string id
 					key={index}
 					itemText={
 						props.itemRenderer

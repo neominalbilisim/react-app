@@ -2,7 +2,7 @@ import React from 'react';
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import MyBox from './ui/MyBox';
+import MyBox from '../components/ui/MyBox';
 
 interface TabPanelProps {
 	children?: React.ReactNode;
