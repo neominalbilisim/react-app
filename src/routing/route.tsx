@@ -9,6 +9,7 @@ import PostList from '../pages/posts/PostList';
 import PostDetail from '../pages/posts/PostDetail';
 import PostComments from '../pages/posts/PostComments';
 import MemoisationPage from '../memoisation/MemoisationPage';
+import UseRefDemo from '../pages/UseRefDemo';
 
 // layout component altında diğer linkleri children olarak bağladığımız için artık diğer componentlerin ana tasarımı Layout component oldu.
 
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
 			{
 				path: '/memoisation',
 				element: <MemoisationPage />,
+			},
+			{
+				path: '/useref-demo',
+				element: <UseRefDemo />,
 			},
 		],
 	},
